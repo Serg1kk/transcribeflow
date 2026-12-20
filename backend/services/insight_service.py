@@ -145,6 +145,11 @@ class InsightService:
         # Format transcript for LLM
         user_message = self._format_transcript(segments)
 
+        # Prepend language instruction so LLM generates insights in the transcript language
+        language = transcription.language_detected or transcription.language
+        if language:
+            user_message = f"TRANSCRIPT LANGUAGE: {language}\nGenerate all output in {language}.\n\n{user_message}"
+
         # Add user context if provided (from initial_prompt field)
         if transcription.initial_prompt:
             user_message = f"""USER CONTEXT:
@@ -155,7 +160,7 @@ TRANSCRIPT:
 
         # Call LLM
         client = self._get_client(provider)
-        logger.info(f"Generating insights: provider={provider}, model={model}, template={template_id}")
+        logger.info(f"Generating insights: provider={provider}, model={model}, template={template_id}, language={language}")
 
         llm_response = await client.complete(
             system_prompt=template.system_prompt,

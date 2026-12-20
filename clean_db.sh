@@ -1,4 +1,4 @@
-#!/bin/bash
+Привет! cla#!/bin/bash
 # TranscribeFlow Database Cleanup Script
 # Usage: ./clean_db.sh [failed|all]
 

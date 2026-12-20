@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git stash:*)"
+      "Bash(git stash:*)",
+      "Bash(git checkout -- backend/services/insight_service.py backend/services/insight_template_service.py backend/services/postprocessing_service.py backend/services/template_service.py)"
     ]
   }
 }

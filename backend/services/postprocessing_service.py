@@ -197,6 +197,11 @@ class PostProcessingService:
         # Format transcript for LLM
         user_message = format_transcript_for_llm(segments)
 
+        # Prepend language instruction so LLM keeps output in the transcript language
+        language = transcription.language_detected or transcription.language
+        if language:
+            user_message = f"TRANSCRIPT LANGUAGE: {language}\nKeep all output in {language}.\n\n{user_message}"
+
         # Add user context if provided (from initial_prompt field)
         if transcription.initial_prompt:
             user_message = f"""USER CONTEXT:
@@ -207,7 +212,7 @@ TRANSCRIPT:
 
         # Call LLM
         client = self._get_client(provider)
-        logger.info(f"Calling LLM: provider={provider}, model={model}, template={template_id}")
+        logger.info(f"Calling LLM: provider={provider}, model={model}, template={template_id}, language={language}")
         llm_response = await client.complete(
             system_prompt=template.system_prompt,
             user_message=user_message,
